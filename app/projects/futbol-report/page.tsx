@@ -10,6 +10,10 @@ const MODEL_LABELS: Record<string, string> = {
   'moonshotai/kimi-k2.6': 'Kimi K2.6',
   'qwen/qwen3.6-flash': 'Qwen 3.6 Flash',
   'google/gemma-4-31b-it': 'Gemma 4 31B',
+  'anthropic/claude-sonnet-4.6': 'Claude Sonnet 4.6',
+  'anthropic/claude-haiku-5.5': 'Claude Haiku 5.5',
+  'deepseek/deepseek-v4.1-flash': 'DeepSeek V4.1 Flash',
+  'qwen/qwen3.8-flash': 'Qwen 3.8 Flash',
 }
 function DiagramBox({ children }: { children: React.ReactNode }) {
   return (
@@ -43,27 +47,27 @@ export default async function FutbolReportPage({
 
   const votes = await getVotes(run.timestamp)
 
-  const generated = new Date(run.generated_at).toLocaleString('en-US', {
+  const generated = `${new Date(run.generated_at).toLocaleString('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
-  })
+    timeZone: 'America/New_York',
+  })} ET`
 
   return (
     <div className="py-12">
       <h1 className="text-3xl font-bold">Futbol Report</h1>
       <div className="prose dark:prose-invert mt-3 max-w-none">
         <p>
-          Every three days, an automated pipeline pulls current soccer news and fixtures from the
-          web, then sends the exact same prompt and source material to four different language
-          models — Claude, Kimi, Qwen, and Gemma. Their reports appear side by side below: same
-          input, four models, no editing.
+          Every three days, an automated pipeline gathers soccer fixtures, standings, and news, then
+          sends the exact same prompt and source material to four language models — Claude Haiku
+          5.5, DeepSeek V4.1 Flash, Qwen 3.8 Flash, and Gemma 4 31B. Their reports appear side by
+          side below, unedited, and the voting is live. The lineup changed in November 2026; earlier
+          runs in the dropdown used the previous models.
         </p>
         <p>
-          The goal is to make model differences visible on a real, repeated task. Placed next to
-          each other, the models diverge in ways that are easy to see — how faithfully they follow
-          the requested format, what they choose to include or filter out, and how aggressively they
-          compress. In practice Claude tends to follow the format most closely and Gemma compresses
-          hardest, but the voting below is live, so feel free to disagree.
+          Each report follows the same format: fixtures for the teams I follow, with 🔥 MUST WATCH
+          marking top-4 clashes, big La Liga clashes, and Champions League knockouts; Premier League
+          and Serie A standings, with ⭐ marking followed teams; and news from across the leagues.
         </p>
       </div>
       <p className="mt-2 text-sm text-gray-500">Generated {generated}.</p>
@@ -100,8 +104,8 @@ export default async function FutbolReportPage({
           </p>
           <ol>
             <li>
-              <strong>Gather context.</strong> Brave Search pulls current fixtures, results,
-              transfer news, and managerial changes.
+              <strong>Gather context.</strong> football-data.org supplies the official fixtures and
+              standings; Brave Search pulls transfer news, injuries, and managerial changes.
             </li>
             <li>
               <strong>Generate.</strong> The same search context and prompt go to four models
@@ -125,6 +129,7 @@ export default async function FutbolReportPage({
           <DiagramBox>AWS Lambda (Python)</DiagramBox>
           <Arrow />
           <div className="flex flex-wrap justify-center gap-2">
+            <DiagramBox>football-data.org</DiagramBox>
             <DiagramBox>Brave Search</DiagramBox>
             <DiagramBox>OpenRouter — 4 models</DiagramBox>
           </div>
