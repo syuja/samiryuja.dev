@@ -1,0 +1,5 @@
+# False positives, verified 2026-11-30 (full-history scan, gitleaks 8.30.1).
+# Commented-out Algolia DocSearch config from the blog template: public search-only key (browser-visible by design; site uses kbar).
+ffb2d77d88bacaa57d4849fc5aad092f2ab41f64:data/siteMetadata.js:generic-api-key:97
+# Vendored Yarn release bundle: parser class name, not a secret.
+ffb2d77d88bacaa57d4849fc5aad092f2ab41f64:.yarn/releases/yarn-3.6.1.cjs:generic-api-key:127
